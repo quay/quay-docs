@@ -2,7 +2,6 @@
 title: Deploy Project Quay - High Availability
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # Deploy Project Quay - High Availability { #deploy-quay-ha }
 

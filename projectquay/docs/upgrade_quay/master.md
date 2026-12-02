@@ -2,7 +2,6 @@
 title: Upgrade Project Quay
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # Upgrade Project Quay { #upgrade-quay-v3 }
 

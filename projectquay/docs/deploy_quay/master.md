@@ -2,7 +2,6 @@
 title: Proof of Concept - Deploying Project Quay
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # Proof of Concept - Deploying Project Quay { #deploy-quay-single }
 

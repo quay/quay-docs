@@ -2,7 +2,6 @@
 title: Manage Project Quay
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # Manage Project Quay { #manage-quay }
 

@@ -21,21 +21,10 @@ Open http://127.0.0.1:8000/
 |---|---|
 | `docs/` | Book Markdown (source of truth for the site) |
 | `mkdocs.yml` | Nav, theme, extensions |
-| `tools/` | Optional refresh from classic AsciiDoc (`rebuild.sh`) |
 
 Left nav is **one page per classic book** (Overview, Clair, Configure, …). Sections appear in the page TOC.
 
-## Refresh from AsciiDoc (optional)
-
-If you still need to regenerate books from the legacy `*/master.adoc` tree:
-
-```bash
-./tools/rebuild.sh --skip-html
-```
-
-Requires Node.js 22+ (`npx dogsbay`) and network on first run. Intermediate build files land in `tools/.build/` (gitignored).
-
-Day-to-day updates should be Markdown edits under `docs/`, not AsciiDoc.
+Day-to-day updates should be Markdown edits under `docs/`.
 
 ## Publishing
 

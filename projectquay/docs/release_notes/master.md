@@ -2,7 +2,6 @@
 title: Project Quay Release Notes
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # Project Quay Release Notes { #quay-release-notes }
 

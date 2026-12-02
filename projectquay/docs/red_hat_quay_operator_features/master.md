@@ -2,7 +2,6 @@
 title: Project Quay Operator features
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # Project Quay Operator features { #quay-operator-advanced-features }
 

@@ -2,7 +2,6 @@
 title: Use Project Quay
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # Use Project Quay { #use-quay }
 

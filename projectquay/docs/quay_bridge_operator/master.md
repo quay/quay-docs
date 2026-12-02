@@ -2,7 +2,6 @@
 title: Quay Bridge Operator
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # Quay Bridge Operator { #quay-bridge-operator }
 

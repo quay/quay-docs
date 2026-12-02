@@ -2,7 +2,6 @@
 title: Securing Project Quay
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # Securing Project Quay { #securing-quay }
 
