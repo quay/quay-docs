@@ -2,7 +2,6 @@
 title: Vulnerability reporting with Clair on Project Quay
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # Vulnerability reporting with Clair on Project Quay { #vulnerability-reporting-clair-quay }
 

@@ -2,7 +2,6 @@
 title: Configure Project Quay
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # Configure Project Quay { #configure-quay }
 

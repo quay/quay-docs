@@ -2,7 +2,6 @@
 title: Deploying the Project Quay Operator on OpenShift Container Platform
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # Deploying the Project Quay Operator on OpenShift Container Platform { #deploy-quay-on-openshift-op-tng }
 

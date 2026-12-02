@@ -2,7 +2,6 @@
 title: Builders and image automation
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # Builders and image automation { #quay-builders-image-automation }
 

@@ -2,7 +2,6 @@
 title: Troubleshooting Project Quay
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # Troubleshooting Project Quay { #support-overview }
 

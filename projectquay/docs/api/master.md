@@ -2,7 +2,6 @@
 title: Project Quay API guide
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # Project Quay API guide { #api }
 

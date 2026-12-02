@@ -2,7 +2,6 @@
 title: Project Quay architecture
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # Project Quay architecture { #quay-architecture }
 

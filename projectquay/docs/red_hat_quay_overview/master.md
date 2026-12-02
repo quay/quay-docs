@@ -2,7 +2,6 @@
 title: Project Quay overview
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # Project Quay overview { #quay-overview }
 

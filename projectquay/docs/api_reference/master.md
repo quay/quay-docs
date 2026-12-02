@@ -2,7 +2,6 @@
 title: Project Quay API reference
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # Project Quay API reference { #api-reference }
 

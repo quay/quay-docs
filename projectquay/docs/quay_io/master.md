@@ -2,7 +2,6 @@
 title: About Quay IO
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # About Quay IO { #quay-io }
 

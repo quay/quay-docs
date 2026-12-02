@@ -2,7 +2,6 @@
 title: Managing access and permissions
 ---
 
-{#- Project Quay upstream defaults for the DogsBay spike. -#}
 
 # Managing access and permissions { #access-permissions-management-quay }
 
