@@ -29,3 +29,11 @@ Day-to-day updates should be Markdown edits under `docs/`.
 ## Publishing
 
 GitHub Actions workflow `.github/workflows/projectquay-pages.yml` builds this site and deploys to GitHub Pages on changes under `projectquay/`.
+
+Public URL: [https://docs.projectquay.io/](https://docs.projectquay.io/) (custom domain for `quay.github.io/quay-docs`).
+
+DNS for the custom domain is a CNAME:
+
+```text
+docs.projectquay.io.  CNAME  quay.github.io.
+```
