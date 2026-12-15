@@ -9,6 +9,11 @@ When you set the `ROLEARN` environment variable in the {productname} Operator Su
 
 The profile Secret does not contain an AWS access key, secret key, session token, or the projected service account token. The AWS SDK in {productname} reads the profile and projected token, calls AWS STS `AssumeRoleWithWebIdentity`, and receives temporary AWS credentials. The AWS SDK refreshes the temporary credentials before they expire. The {productname} Operator configures this identity flow but does not assume the IAM role or access S3.
 
+[IMPORTANT]
+====
+One Operator installation exposes one shared `ROLEARN` to every `QuayRegistry` it reconciles. Those registries can reach every S3 bucket allowed by that role's permission policy. For tenant isolation, use separate Operator installations and dedicated IAM roles. For details, see xref:prerequisites-cco-aws-sts-auth[Prerequisites for CCO-based AWS STS authentication].
+====
+
 This approach differs from the existing manual STS configuration in the following ways:
 
 * You do not need to create a static IAM user or generate access keys.
