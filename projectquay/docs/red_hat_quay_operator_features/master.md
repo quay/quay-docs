@@ -3027,6 +3027,10 @@ When you set the `ROLEARN` environment variable in the Project Quay Operator Sub
 
 The profile Secret does not contain an AWS access key, secret key, session token, or the projected service account token. The AWS SDK in Project Quay reads the profile and projected token, calls AWS STS `AssumeRoleWithWebIdentity`, and receives temporary AWS credentials. The AWS SDK refreshes the temporary credentials before they expire. The Project Quay Operator configures this identity flow but does not assume the IAM role or access S3.
 
+!!! important
+
+    One Operator installation exposes one shared `ROLEARN` to every `QuayRegistry` it reconciles. Those registries can reach every S3 bucket allowed by that role's permission policy. For tenant isolation, use separate Operator installations and dedicated IAM roles. For details, see [Prerequisites for CCO-based AWS STS authentication](#prerequisites-cco-aws-sts-auth).
+
 This approach differs from the existing manual STS configuration in the following ways:
 
 - You do not need to create a static IAM user or generate access keys.
@@ -3063,7 +3067,18 @@ To configure CCO-based AWS STS authentication for Project Quay on OpenShift Cont
 
     CCO `Manual` mode does not create the S3 bucket, IAM role, IAM permission policy, or AWS IAM OIDC provider. An AWS or cluster administrator must create these resources before enabling this feature.
 
-One Project Quay Operator installation uses one `ROLEARN` value. If the Operator manages multiple `QuayRegistry` resources, the role trust policy must allow every intended `<namespace>:<quay_registry_name>-quay-app` service account subject, and the role permission policy must allow the required actions on every configured S3 bucket. Alternatively, use separately scoped Operator installations and roles.
+!!! important
+
+    Each Project Quay Operator installation uses a single `ROLEARN` value for every `QuayRegistry` resource that Operator reconciles. Registries that share that Operator also share that IAM role. After a service account subject is trusted for the role, the resulting temporary credentials can access every S3 bucket that the role permission policy allows—not only the bucket named in that registry's config bundle.
+
+    The IAM statements that the Operator includes in the `CredentialsRequest` describe the intended bucket. In CCO `Manual` mode, those statements do not narrow the permissions of an existing IAM role. Actual S3 access is governed by the role trust policy and permission policy in AWS.
+
+    For isolated object storage across registries or tenants, do one of the following:
+
+    - Deploy one Operator installation per registry, each with its own `ROLEARN`, and scope each IAM role permission policy to that registry's bucket only.
+    - Use a single Operator only when every managed registry is intended to share the same role and the same set of reachable buckets.
+
+    If one Operator manages multiple `QuayRegistry` resources on purpose, the role trust policy must allow every intended `<namespace>:<quay_registry_name>-quay-app` service account subject, and the role permission policy must allow the required actions on every configured S3 bucket.
 
 The Operator reports STS provisioning and configuration problems by setting the existing `RolloutBlocked` condition on the `QuayRegistry` CR. The following table lists the associated condition reasons:
 
@@ -3297,10 +3312,10 @@ To enable CCO-based AWS STS authentication, configure unmanaged standard `S3Stor
     where:
 
     `spec.config.env.name`
-    :   Must be set to `ROLEARN`, which identifies the IAM role that the Project Quay app and mirror workloads assume.
+    :   Must be set to `ROLEARN`, which identifies the IAM role that the Project Quay app and mirror workloads assume. Every `QuayRegistry` reconciled by this Operator installation uses the same role ARN.
 
     `spec.config.env.value`
-    :   The Operator uses this value when it creates the `CredentialsRequest`; the Operator does not assume the role.
+    :   The Operator uses this value when it creates the `CredentialsRequest`; the Operator does not assume the role. Temporary credentials granted through this role can access every S3 bucket allowed by the role permission policy, not only the bucket named in the registry config bundle.
 
 6. Save the Subscription. Operator Lifecycle Manager updates the Operator Deployment. During reconciliation, the Operator validates the AWS platform, CCO `Manual` mode, service account issuer, storage configuration, and `CredentialsRequest` API before creating the request.
 
