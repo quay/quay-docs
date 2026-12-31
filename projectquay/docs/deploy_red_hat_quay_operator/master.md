@@ -230,7 +230,11 @@ The prerequisites for Project Quay on OpenShift Container Platform include minim
 
 #### OpenShift Container Platform cluster { #openshift-cluster }
 
-To deploy and manage the Project Quay Operator, you need an OpenShift Container Platform cluster running version 4.5 or later and an administrative account with sufficient permissions to perform cluster-scoped actions.
+To deploy and manage the Project Quay Operator, you need an OpenShift Container Platform cluster and an administrative account with sufficient permissions to perform cluster-scoped actions. Supported OpenShift Container Platform versions for each Operator release are listed in the [OpenShift Operator Life Cycles](https://access.redhat.com/support/policy/updates/openshift_operators) policy.
+
+Project Quay Operator 5.0 is platform aligned. That policy lists OpenShift Container Platform 4.22 and 5.0 as its supported versions, so use the `stable-5` update channel on those clusters. The OpenShift Container Platform 4.20 operator index does not include `stable-5`.
+
+A **Tested** cell in the [Project Quay tested integrations matrix](https://access.redhat.com/articles/4067991) records a configuration that was exercised at general availability. It does not add an OpenShift Container Platform version to the supported set. For Project Quay Operator 5.0, the matrix marks OpenShift Container Platform 4.20 as **Tested**, while the Operator Life Cycles policy supports OpenShift Container Platform 4.22 and 5.0.
 
 #### Cluster resource requirements { #resource-requirements }
 
@@ -394,7 +398,7 @@ To install the Project Quay Operator from the OpenShift Container Platform Opera
 
 3. Select **Install**.
 
-4. Select the update channel, for example, **stable-5** and the version.
+4. Select the update channel, for example, **stable-5** and the version. For Project Quay 5.0, select **stable-5** when the cluster runs OpenShift Container Platform 4.22 or 5.0. Supported versions are listed in the [OpenShift Operator Life Cycles](https://access.redhat.com/support/policy/updates/openshift_operators) policy. See [OpenShift Container Platform cluster](#openshift-cluster).
 
 5. For the **Installation** mode, select one of the following:
 
@@ -1178,7 +1182,7 @@ To install the Project Quay Operator on infrastructure nodes, you can install it
 
 3. Click **Project Quay** → **Install**.
 
-4. Select the update channel, for example, **stable-5** and the version.
+4. Select the update channel, for example, **stable-5** and the version. For Project Quay 5.0, select **stable-5** when the cluster runs OpenShift Container Platform 4.22 or 5.0. Supported versions are listed in the [OpenShift Operator Life Cycles](https://access.redhat.com/support/policy/updates/openshift_operators) policy. See [OpenShift Container Platform cluster](#openshift-cluster).
 
 5. Click **A specific namespace on the cluster** for the installation mode, and then select the namespace that you applied the `node-selector` and `tolerations` annotations to.
 
