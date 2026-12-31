@@ -256,6 +256,10 @@ When the `tls` component is set to `unmanaged`, Project Quay terminates TLS dire
 
 To upgrade Project Quay to the next version, change the Operator update channel in the OpenShift Container Platform Web Console and wait for the upgrade pods to complete. You can then verify the database images and access your registry.
 
+**Prerequisites**
+
+- The cluster runs OpenShift Container Platform 4.22 or 5.0. The `stable-5` channel is published in the operator index for those versions. Supported versions are listed in the [OpenShift Operator Life Cycles](https://access.redhat.com/support/policy/updates/openshift_operators) policy. A **Tested** entry for an older OpenShift Container Platform version in the [tested integrations matrix](https://access.redhat.com/articles/4067991) does not add that version to the supported set.
+
 **Procedure**
 
 1. In the OpenShift Container Platform Web Console, navigate to **Operators** → **Installed Operators**.
